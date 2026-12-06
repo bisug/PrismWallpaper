@@ -575,20 +575,24 @@ export default function App() {
               </Button>
             </div>
             {hero && (
-              <p className="hero-credit">
-                Background photo:{" "}
-                <a href={hero.pageUrl} target="_blank" rel="noreferrer">
-                  {hero.title}
-                </a>{" "}
-                by {hero.author}, {hero.license}{" "}
-                <Button
-                  size="sm"
-                  aria-label={`View this photo: ${hero.title}`}
-                  onClick={() => openSheet(hero)}
-                >
-                  View this photo
-                </Button>
-              </p>
+              <>
+                <p className="hero-credit">
+                  Background photo:{" "}
+                  <a href={hero.pageUrl} target="_blank" rel="noreferrer">
+                    {hero.title}
+                  </a>{" "}
+                  by {hero.author}, {hero.license}
+                </p>
+                <div className="hero-credit-action">
+                  <Button
+                    size="sm"
+                    aria-label={`View this photo: ${hero.title}`}
+                    onClick={() => openSheet(hero)}
+                  >
+                    View this photo
+                  </Button>
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -730,7 +734,7 @@ export default function App() {
             <ul>
               <li>
                 <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">
-                  Wikimedia Commons ↗
+                  Wikimedia Commons&nbsp;↗
                 </a>
               </li>
               <li>
@@ -739,12 +743,12 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Read the full licence guide ↗
+                  Licence guide&nbsp;↗
                 </a>
               </li>
               <li>
                 <a href="https://glisse.kelvinzhang.com/" target="_blank" rel="noreferrer">
-                  Built with Glisse (developer tool) ↗
+                  Built with Glisse (developer tool)&nbsp;↗
                 </a>
               </li>
             </ul>
