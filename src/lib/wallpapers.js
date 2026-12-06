@@ -66,6 +66,8 @@ async function pool(queryText, category, limit, signal) {
  * is given. Throws on network/API failure so callers can fall back.
  * The `all` + no-query case never fetches: callers serve the curated set.
  */
+const categoryCache = new Map();
+
 export async function fetchWallpapers({ category = "all", query = "", signal } = {}) {
   const q = query.trim();
   if (q) {
@@ -74,8 +76,21 @@ export async function fetchWallpapers({ category = "all", query = "", signal } =
   }
   const text = CATEGORY_QUERIES[category];
   if (!text) throw new Error(`Unknown category: ${category}`);
+  if (categoryCache.has(category)) return categoryCache.get(category);
   const items = await pool(text, category, 30, signal);
   return items.toSorted((a, b) => scoreTitle(a.title) - scoreTitle(b.title)).slice(0, 18);
+}
+
+/**
+ * Hover/focus intent: start loading a category pool before the click so
+ * selecting it feels instant. Results are cached per category for the
+ * session; failures are evicted so a later click retries for real.
+ */
+export function prefetchCategory(category) {
+  if (!CATEGORY_QUERIES[category] || categoryCache.has(category)) return;
+  const pending = fetchWallpapers({ category });
+  categoryCache.set(category, pending);
+  pending.catch(() => categoryCache.delete(category));
 }
 
 const ALLOWED_WIDTHS = [250, 500, 1280, 1920, 3840];

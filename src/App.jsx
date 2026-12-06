@@ -17,6 +17,7 @@ import {
   downloadWallpaper,
   fetchWallpapers,
   licenceNote,
+  prefetchCategory,
   thumbForWidth,
 } from "./lib/wallpapers.js";
 
@@ -105,6 +106,20 @@ const HOT_PICKS = CATEGORIES.slice(1)
   .map((c) => CURATED_DISPLAY.find((w) => w.category === c.id))
   .filter(Boolean);
 
+/* Hover/focus intent helpers: warm caches before the click lands. */
+function preloadImage(url) {
+  const img = new Image();
+  img.src = url;
+}
+
+const CATEGORY_BY_LABEL = new Map(CATEGORIES.map((c) => [c.label, c.id]));
+
+function prefetchHoveredCategory(e) {
+  const btn = e.target instanceof Element ? e.target.closest("button") : null;
+  const id = btn && CATEGORY_BY_LABEL.get(btn.textContent.trim());
+  if (id) prefetchCategory(id);
+}
+
 function scrollToId(id) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
@@ -143,11 +158,18 @@ const WallpaperCard = memo(function WallpaperCard({
   fadeIndex = 0,
   onView,
   onDownload,
+  onPrefetch,
+  onPrefetchLarge,
   onRetry,
   onImgError,
 }) {
   return (
-    <li className="m-card" style={{ "--d": `${Math.min(fadeIndex, 10) * 35}ms` }}>
+    <li
+      className="m-card"
+      style={{ "--d": `${Math.min(fadeIndex, 10) * 35}ms` }}
+      onMouseEnter={() => onPrefetch(w)}
+      onFocusCapture={() => onPrefetch(w)}
+    >
       {imgError ? (
         <div className="img-error">
           <p>
@@ -186,13 +208,19 @@ const WallpaperCard = memo(function WallpaperCard({
               </small>
             </span>
           </Glass>
-          <div className="card-bar-actions">
+          <div
+            className="card-bar-actions"
+            onMouseEnter={() => onPrefetchLarge(w)}
+            onFocusCapture={() => onPrefetchLarge(w)}
+          >
             <Button
               size="sm"
               icon={DownloadIcon}
               aria-label={`Download ${w.title}`}
               loading={busy}
               onClick={() => onDownload(w)}
+              onMouseEnter={() => onPrefetchLarge(w)}
+              onFocus={() => onPrefetchLarge(w)}
             />
             <Button size="sm" aria-label={`See details for ${w.title}`} onClick={() => onView(w)}>
               View
@@ -355,6 +383,15 @@ export default function App() {
     return () => window.clearInterval(t);
   }, [paused, focusPaused, reducedMotion, heroIndex, heroPicks.length]);
 
+  function preloadSlide(i) {
+    if (!heroPicks.length) return;
+    const n = heroPicks.length;
+    preloadImage(safeThumb(heroPicks[((i % n) + n) % n].file, 1280));
+  }
+
+  const prefetchCard = useCallback((w) => preloadImage(safeThumb(w.file, 1280)), []);
+  const prefetchCardLarge = useCallback((w) => preloadImage(safeThumb(w.file, 1920)), []);
+
   function goToSlide(i, announceIt = false) {
     if (!heroPicks.length) return;
     const next = ((i % heroPicks.length) + heroPicks.length) % heroPicks.length;
@@ -504,7 +541,11 @@ export default function App() {
         <span className="visually-hidden" role="status" aria-live="polite">
           {announce}
         </span>
-        <div className="hero-side-btn hero-side-left">
+        <div
+          className="hero-side-btn hero-side-left"
+          onMouseEnter={() => preloadSlide(heroIndex - 1)}
+          onFocusCapture={() => preloadSlide(heroIndex - 1)}
+        >
           <Button
             size="lg"
             icon={ChevronLeftIcon}
@@ -512,7 +553,11 @@ export default function App() {
             onClick={() => goToSlide(heroIndex - 1, true)}
           />
         </div>
-        <div className="hero-side-btn hero-side-right">
+        <div
+          className="hero-side-btn hero-side-right"
+          onMouseEnter={() => preloadSlide(heroIndex + 1)}
+          onFocusCapture={() => preloadSlide(heroIndex + 1)}
+        >
           <Button
             size="lg"
             icon={ChevronRightIcon}
@@ -623,6 +668,8 @@ export default function App() {
                     size="sm"
                     aria-label={`View this photo: ${hero.title}`}
                     onClick={() => openSheet(hero)}
+                    onMouseEnter={() => prefetchCard(hero)}
+                    onFocus={() => prefetchCard(hero)}
                   >
                     View this photo
                   </Button>
@@ -651,7 +698,11 @@ export default function App() {
               <span className="control-title" id="category-label">
                 Category
               </span>
-              <div className="segmented-scroll">
+              <div
+                className="segmented-scroll"
+                onMouseOver={prefetchHoveredCategory}
+                onFocusCapture={prefetchHoveredCategory}
+              >
                 <SegmentedControl
                   aria-labelledby="category-label"
                   items={CATEGORIES.map((c) => ({ value: c.id, label: c.label }))}
@@ -704,6 +755,8 @@ export default function App() {
                   busy={cardBusyId === w.id}
                   onView={openSheet}
                   onDownload={downloadFromCard}
+                  onPrefetch={prefetchCard}
+                  onPrefetchLarge={prefetchCardLarge}
                   onRetry={retryImage}
                   onImgError={markError}
                 />
@@ -766,6 +819,8 @@ export default function App() {
                   <button
                     type="button"
                     className="footer-link"
+                    onMouseEnter={() => prefetchCategory(c.id)}
+                    onFocus={() => prefetchCategory(c.id)}
                     onClick={() => {
                       pickCategory(c.id);
                       scrollToId("browse");
@@ -853,6 +908,8 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open a larger copy of this wallpaper in a new tab"
+                  onMouseEnter={() => prefetchCardLarge(selected)}
+                  onFocus={() => prefetchCardLarge(selected)}
                 >
                   <img
                     key={sheetRetry}
@@ -876,12 +933,18 @@ export default function App() {
                   Photo by {selected.author}, {selected.license} via Wikimedia Commons.
                 </p>
               </div>
-              <div className="sheet-download">
+              <div
+                className="sheet-download"
+                onMouseEnter={() => prefetchCardLarge(selected)}
+                onFocusCapture={() => prefetchCardLarge(selected)}
+              >
                 <Button
                   variant="filled"
                   icon={dlStatus === "saved" ? CheckIcon : DownloadIcon}
                   loading={dlBusy}
                   onClick={downloadFromSheet}
+                  onMouseEnter={() => prefetchCardLarge(selected)}
+                  onFocus={() => prefetchCardLarge(selected)}
                 >
                   {dlStatus === "saved" ? "Download again" : "Download wallpaper (1920px)"}
                 </Button>
