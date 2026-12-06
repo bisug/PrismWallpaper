@@ -1,0 +1,7 @@
+# Cloudflare Pages project: build with `bun run build`, deploy `dist/`.
+# Either connect this repo in the Pages dashboard (build command:
+# `bun install --frozen-lockfile && bun run build`, output: dist)
+# or deploy manually: bun run build && bunx wrangler pages deploy dist
+name = "prismwallpaper"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
