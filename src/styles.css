@@ -332,11 +332,12 @@ h2 {
 /* Single-row strip: Glisse positions the thumb by index × tab width, so
    wrapping tabs to a second row strands the highlight. Size tabs via the
    library's own --lg-control-size var so button and thumb geometry agree. */
+/* No scroll container: tabs fit at every width (see breakpoints below),
+   and an overflow-x:auto box here swallows the first mouse-wheel notch
+   over the category bar instead of scrolling the page. */
 .segmented-scroll {
   max-width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .segmented-scroll::-webkit-scrollbar {
   display: none;
@@ -366,10 +367,10 @@ h2 {
 }
 @media (max-width: 340px) {
   .segmented-scroll .lg-segmented {
-    --lg-tab-width: 47px;
+    --lg-tab-width: 44px;
   }
   .segmented-scroll .lg-tab {
-    font-size: 12.5px;
+    font-size: 12px;
   }
 }
 .hero header button {
