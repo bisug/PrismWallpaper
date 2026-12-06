@@ -21,11 +21,16 @@ bun run format   # oxfmt (format:check to verify only)
 bun test         # unit tests for the Commons data layer
 ```
 
-The build inlines all JavaScript and CSS (and the favicon, as a data URI)
-into a single HTML file, so `dist/index.html` also works opened directly
-from disk. Photo pixels always stream from Wikimedia Commons, so viewing
-photos needs an internet connection; the saved first-paint set covers
-metadata and layout only.
+The build is server-side rendered: `bun run build` first builds the client
+bundle, then `scripts/prerender.mjs` renders the app with
+`src/entry-server.jsx` (ReactDOMServer via Vite's SSR runner) and injects
+the resulting HTML into `dist/index.html`. The shipped file therefore
+contains the full page markup before any JavaScript runs, and the client
+hydrates it in place (`main.jsx`). It also inlines all JavaScript and CSS
+(and the favicon, as a data URI) into that single HTML file, so
+`dist/index.html` also works opened directly from disk. Photo pixels
+always stream from Wikimedia Commons, so viewing photos needs an internet
+connection; the saved first-paint set covers metadata and layout only.
 
 ## How it works
 

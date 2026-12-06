@@ -214,15 +214,13 @@ export default function App() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [themeMode, setThemeMode] = useState("system"); // system | dark | light
-  const [systemDark, setSystemDark] = useState(
-    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
-  );
+  // False on the server and on first client paint (hydration-safe);
+  // the effect below syncs the real system preference after mount.
+  const [systemDark, setSystemDark] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [reducedMotion, setReducedMotion] = useState(false); // synced in effect (SSR-safe)
   const [heroFailed, setHeroFailed] = useState({});
   const [prevHero, setPrevHero] = useState(null);
   const prevHeroIdRef = useRef(null);
@@ -261,6 +259,7 @@ export default function App() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    setSystemDark(mq.matches);
     const onChange = (e) => setSystemDark(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -272,6 +271,7 @@ export default function App() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
     const onChange = (e) => setReducedMotion(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
