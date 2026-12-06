@@ -1,0 +1,742 @@
+/* Prism site styles. Glisse's own stylesheet loads first (see the package),
+   so these rules win ties. Glass appearance itself is themed with --lg-*.
+   Light and dark follow the system setting; Glisse does the same itself. */
+
+:root {
+  --accent: #0066d6;
+  color-scheme: light dark;
+}
+
+.app {
+  --bg: #f5f5f7;
+  --ink: #14171d;
+  --muted: #59606c;
+  --line: rgb(20 23 29 / 0.12);
+  background: var(--bg);
+  color: var(--ink);
+  /* System stack only: zero font downloads, and it matches the iOS
+     controls Glisse recreates. */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh;
+}
+.app[data-theme="dark"] {
+  --bg: #0b0d12;
+  --ink: #f2f4f8;
+  --muted: #a8aebc;
+  --line: rgb(255 255 255 / 0.14);
+  --accent: #5ea2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+a,
+button,
+select,
+summary,
+[role="switch"],
+[role="radio"],
+[role="tab"] {
+  cursor: pointer;
+}
+:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+}
+h2 {
+  font-weight: 600;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent 32%),
+    linear-gradient(to right, rgb(0 0 0 / 0.55), transparent 65%),
+    linear-gradient(to top, rgb(0 0 0 / 0.38), transparent 55%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 24px) clamp(16px, 4vw, 40px) 48px;
+}
+.hero-copy {
+  margin: auto 0;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  max-width: 680px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 1rem + 6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.4);
+}
+.hero-sub {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 52ch;
+  text-shadow: 0 1px 16px rgb(0 0 0 / 0.5);
+}
+.hero-search {
+  width: min(560px, 100%);
+}
+.search-hint {
+  margin: 10px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  max-width: 52ch;
+}
+.hero-credit {
+  margin: 0;
+  font-size: 0.875rem;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.65);
+}
+.hero-credit a {
+  color: #fff;
+  font-weight: 600;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+/* Background slideshow: one hero photo at a time, fading in on swap. */
+.hero-slide {
+  animation: heroFade 0.6s ease;
+}
+@keyframes heroFade {
+  from {
+    opacity: 0;
+  }
+}
+/* Previous/next controls pinned to the hero sides. */
+.hero-side-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+.hero-side-left {
+  left: 16px;
+}
+.hero-side-right {
+  right: 16px;
+}
+@media (max-width: 640px) {
+  .hero-side-btn {
+    top: auto;
+    transform: none;
+    bottom: 20px;
+  }
+  .hero-side-left {
+    left: 12px;
+  }
+  .hero-side-right {
+    right: 12px;
+  }
+}
+.hero-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 0.875rem;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.65);
+}
+.hero-count {
+  white-space: nowrap;
+}
+.hero-dots {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+}
+.hero-dot.is-active {
+  background: #fff;
+}
+@media (max-width: 640px) {
+  .hero-controls {
+    right: 12px;
+    bottom: 84px;
+  }
+}
+.hero-title .lg-toolbar-title-text {
+  color: #fff;
+}
+.hero-title .lg-toolbar-subtitle {
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* ---------- Browse ---------- */
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 96px) clamp(16px, 4vw, 40px) 8px;
+  scroll-margin-top: 16px;
+}
+.section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 56ch;
+}
+.section-head {
+  margin-bottom: 24px;
+}
+.section-head .muted {
+  margin-bottom: 0;
+}
+.browse-tools {
+  margin-bottom: 16px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.control-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.segmented-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.segmented-scroll .lg-segmented {
+  max-width: 100%;
+}
+.segmented-scroll button {
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .segmented-scroll {
+    overflow-x: visible;
+  }
+  .segmented-scroll .lg-tab-labels {
+    flex-wrap: wrap;
+    max-width: 100%;
+    height: auto;
+  }
+}
+.hero header button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Masonry grid ---------- */
+.masonry {
+  /* Width only: the browser derives the column count from the available
+     space, from one column on a phone to five on a triple display. */
+  columns: 320px;
+  column-gap: 20px;
+}
+.masonry.is-loading {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.m-card {
+  position: relative;
+  break-inside: avoid;
+  margin: 0 0 20px;
+  border-radius: 20px;
+  background: #10131a;
+  /* Skip rendering off-screen cards entirely. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+.m-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+.card-img {
+  cursor: zoom-in;
+}
+.card-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.card-caption {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.card-caption span {
+  display: grid;
+  min-width: 0;
+}
+.card-caption strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.card-caption small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-caption small {
+  opacity: 0.75;
+}
+.card-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+.card-bar-actions button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.img-error {
+  position: relative;
+  min-height: 180px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  border-radius: 20px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+}
+.img-error p {
+  margin: 0;
+}
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 40px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+}
+.empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Sheet ---------- */
+.sheet-layout {
+  display: grid;
+  gap: 20px;
+  padding: 8px 4px 4px;
+}
+.sheet-media {
+  min-width: 0;
+}
+.sheet-img-link {
+  display: block;
+  position: relative;
+}
+.sheet-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40dvh;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #10131a;
+}
+.sheet-img-chip {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(10 12 16 / 0.72);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.sheet-img-error {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.sheet-img-error p {
+  margin: 0;
+}
+.sheet-side {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.sheet-side h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.sheet-byline {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+@media (min-width: 760px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+}
+.sheet-download {
+  display: grid;
+  gap: 8px;
+}
+.facts {
+  display: grid;
+  margin: 0;
+}
+.facts div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.facts div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.facts dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.facts dd {
+  margin: 0;
+}
+.facts a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.licence-note {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.sheet-credit {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.hint {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px clamp(16px, 4vw, 40px) 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.6;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+.footer-word {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.footer-brand .muted {
+  margin: 0;
+  max-width: 36ch;
+}
+.footer-title {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.footer-col ul {
+  display: grid;
+  gap: 10px;
+}
+.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+}
+.footer-link:hover {
+  color: var(--ink);
+}
+.footer-col a {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.footer-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.footer-col a,
+.footer-link {
+  display: inline-block;
+  padding-block: 10px;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.footer-bottom p {
+  margin: 0;
+}
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.footer-top svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Responsive: phones to triple displays ---------- */
+
+/* Wider canvases earn a wider content column instead of empty margins. */
+@media (min-width: 1600px) {
+  .section,
+  .hero-inner,
+  .footer {
+    max-width: 1440px;
+  }
+}
+@media (min-width: 2200px) {
+  .section,
+  .hero-inner,
+  .footer {
+    max-width: 1760px;
+  }
+}
+/* Ultrawide and triple-monitor aspect ratios. Caps increase
+   monotonically with width: 1760px at 2200px wide, 2000px at 32/9. */
+@media (min-aspect-ratio: 32/9) {
+  .section,
+  .hero-inner,
+  .footer {
+    max-width: 2000px;
+  }
+}
+
+/* Short landscape screens (phones held sideways): compact hero, and the
+   side buttons drop to the bottom corners so they never cover the copy. */
+@media (max-height: 500px) {
+  .hero-copy {
+    gap: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 9vh, 3rem);
+  }
+  .hero-sub {
+    font-size: 1rem;
+  }
+  .hero-inner {
+    padding-bottom: 76px;
+  }
+  .hero-side-btn {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+  .hero-side-left {
+    left: 12px;
+  }
+  .hero-side-right {
+    right: 12px;
+  }
+}
+
+/* Card-level responsiveness for tiled windows narrower than the viewport
+   breakpoints expect: drop the author line before the caption crowds. */
+.m-card {
+  container-type: inline-size;
+}
+@container (max-width: 340px) {
+  /* Drop the author name only; the licence stays visible. */
+  .card-author {
+    display: none;
+  }
+}
+
+/* Dual-pane foldables: keep content in the first pane, off the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  .hero-inner,
+  .section,
+  .footer {
+    max-width: env(viewport-segment-width 0 0, 1180px);
+    margin-inline: 0;
+  }
+  .hero-side-right {
+    right: calc(100vw - env(viewport-segment-width 0 0, 1180px) + 16px);
+  }
+}
+/* Horizontal hinge: mid-height buttons would sit on the fold. */
+@media (vertical-viewport-segments: 2) {
+  .hero-side-btn {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+  .hero-inner {
+    padding-bottom: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Only the smooth scrolling is ours to switch off; Glisse settles its
+     own springs under reduced motion. */
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-slide {
+    animation: none;
+  }
+}
