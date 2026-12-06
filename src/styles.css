@@ -113,9 +113,9 @@ h2 {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent 32%),
-    linear-gradient(to right, rgb(0 0 0 / 0.55), transparent 65%),
-    linear-gradient(to top, rgb(0 0 0 / 0.38), transparent 55%);
+    linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 36%),
+    linear-gradient(to right, rgb(0 0 0 / 0.62), transparent 72%),
+    linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 62%);
   pointer-events: none;
 }
 .hero-inner {
@@ -195,7 +195,25 @@ h2 {
 .hero-side-right {
   right: 16px;
 }
-@media (max-width: 640px) {
+.hero-side-btn button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.hero-copy .row button {
+  min-height: 44px;
+}
+.hero-search input {
+  min-height: 44px;
+}
+.hero-credit button {
+  min-height: 36px;
+}
+.hero-credit a {
+  padding-block: 4px;
+}
+/* Below desktop widths the centered side buttons land on the copy text;
+   pin them to the bottom corners instead. */
+@media (max-width: 900px) {
   .hero-side-btn {
     top: auto;
     transform: none;
@@ -213,12 +231,24 @@ h2 {
   right: 16px;
   bottom: 16px;
   z-index: 3;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding: 6px 12px 6px 6px;
+  border-radius: 999px;
+  background: rgb(10 12 16 / 0.55);
+  backdrop-filter: blur(10px);
   color: #fff;
   font-size: 0.875rem;
-  text-shadow: 0 1px 8px rgb(0 0 0 / 0.65);
+}
+.hero-controls button {
+  min-height: 44px;
+}
+@media (max-width: 900px) {
+  .hero-controls {
+    right: 76px;
+    bottom: 16px;
+  }
 }
 .hero-count {
   white-space: nowrap;
@@ -237,10 +267,37 @@ h2 {
 .hero-dot.is-active {
   background: #fff;
 }
+/* Phones: controls join the copy flow (no absolute overlap with credit),
+   count/dots dropped to save the row width. */
 @media (max-width: 640px) {
   .hero-controls {
-    right: 12px;
-    bottom: 84px;
+    position: static;
+    margin-top: 2px;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .hero-count,
+  .hero-dots {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2rem, 11vw, 2.75rem);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .hero-copy {
+    gap: 12px;
+  }
+  .hero-inner {
+    padding-bottom: 84px;
+  }
+  .hero-sub-extra {
+    display: none;
   }
 }
 .hero-title .lg-toolbar-title-text {
@@ -295,6 +352,7 @@ h2 {
 }
 .segmented-scroll button {
   min-height: 44px;
+  white-space: nowrap;
 }
 @media (max-width: 640px) {
   .segmented-scroll {
@@ -507,7 +565,7 @@ h2 {
 .facts div {
   display: grid;
   gap: 2px;
-  padding: 12px 0;
+  padding: 9px 0;
   border-top: 1px solid var(--line);
 }
 .facts div:first-child {
@@ -564,6 +622,11 @@ h2 {
   }
   .footer-brand {
     grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
   }
 }
 .footer-word {
@@ -670,13 +733,24 @@ h2 {
    side buttons drop to the bottom corners so they never cover the copy. */
 @media (max-height: 500px) {
   .hero-copy {
-    gap: 12px;
+    gap: 10px;
+    max-width: 560px;
   }
   .hero h1 {
     font-size: clamp(1.9rem, 9vh, 3rem);
   }
   .hero-sub {
-    font-size: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .search-hint {
+    display: none;
+  }
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.38), transparent 36%),
+      linear-gradient(to right, rgb(0 0 0 / 0.62), transparent 72%),
+      linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 62%), rgb(0 0 0 / 0.16);
   }
   .hero-inner {
     padding-bottom: 76px;
@@ -691,6 +765,24 @@ h2 {
   }
   .hero-side-right {
     right: 12px;
+  }
+}
+
+/* Sheet in short landscape: side-by-side photo/details so the download
+   button stays in the first screen instead of below the panel edge. */
+@media (max-height: 500px) and (min-width: 700px) {
+  .sheet-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .sheet-img {
+    max-height: calc(100dvh - 120px);
+  }
+  .sheet-side {
+    gap: 14px;
+  }
+  .facts {
+    grid-template-columns: 1fr;
   }
 }
 
