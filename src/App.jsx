@@ -380,15 +380,6 @@ export default function App() {
 
   function closeSheet() {
     setSelected(null);
-    // Backup retries: the dialog `close` event timing varies with the
-    // exit animation, so re-focus if focus fell back to <body>.
-    for (const t of [600, 1100, 1600]) {
-      window.setTimeout(() => {
-        if (document.activeElement === document.body) {
-          openerRef.current?.focus({ preventScroll: true });
-        }
-      }, t);
-    }
   }
 
   /* Native dialog close restores focus itself (often to <body> under
@@ -493,6 +484,30 @@ export default function App() {
             onClick={() => goToSlide(heroIndex + 1, true)}
           />
         </div>
+        {heroPicks.length > 1 && (
+          <div className="hero-controls">
+            <Button
+              size="sm"
+              icon={paused ? PlayIcon : PauseIcon}
+              aria-label={paused ? "Play background slideshow" : "Pause background slideshow"}
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+            >
+              {paused ? "Play" : "Pause"}
+            </Button>
+            <span className="hero-count" aria-hidden="true">
+              Photo {(heroIndex % heroPicks.length) + 1} of {heroPicks.length}
+            </span>
+            <span className="hero-dots" aria-hidden="true">
+              {heroPicks.map((w, i) => (
+                <span
+                  key={w.id}
+                  className={`hero-dot${i === heroIndex % heroPicks.length ? " is-active" : ""}`}
+                />
+              ))}
+            </span>
+          </div>
+        )}
         <div className="hero-inner">
           <header>
             <Toolbar
@@ -530,8 +545,7 @@ export default function App() {
             </h1>
             <p className="hero-sub">
               Free photo backgrounds from Wikimedia Commons, a free photo library website. Each
-              photo shows its photographer and licence.{" "}
-              <span className="hero-sub-extra">Photos load from the internet.</span>
+              photo shows its photographer and licence. Photos load from the internet.
             </p>
             <div className="hero-search">
               <label className="visually-hidden" htmlFor="hero-search">
@@ -551,7 +565,8 @@ export default function App() {
                 clearable
               />
               <p className="search-hint" id="search-hint">
-                3+ letters searches all of Commons. Press Enter for results.
+                Type at least 3 letters to search all of Commons, then press Enter to see results.
+                Searching ignores the category filter.
               </p>
             </div>
             <div className="row">
@@ -574,30 +589,6 @@ export default function App() {
                   View this photo
                 </Button>
               </p>
-            )}
-            {heroPicks.length > 1 && (
-              <div className="hero-controls">
-                <Button
-                  size="sm"
-                  icon={paused ? PlayIcon : PauseIcon}
-                  aria-label={paused ? "Play background slideshow" : "Pause background slideshow"}
-                  aria-pressed={paused}
-                  onClick={() => setPaused((p) => !p)}
-                >
-                  {paused ? "Play" : "Pause"}
-                </Button>
-                <span className="hero-count" aria-hidden="true">
-                  Photo {(heroIndex % heroPicks.length) + 1} of {heroPicks.length}
-                </span>
-                <span className="hero-dots" aria-hidden="true">
-                  {heroPicks.map((w, i) => (
-                    <span
-                      key={w.id}
-                      className={`hero-dot${i === heroIndex % heroPicks.length ? " is-active" : ""}`}
-                    />
-                  ))}
-                </span>
-              </div>
             )}
           </div>
         </div>
@@ -739,7 +730,7 @@ export default function App() {
             <ul>
               <li>
                 <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">
-                  Wikimedia Commons&nbsp;↗
+                  Wikimedia Commons ↗
                 </a>
               </li>
               <li>
@@ -748,12 +739,12 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Licence guide&nbsp;↗
+                  Read the full licence guide ↗
                 </a>
               </li>
               <li>
                 <a href="https://glisse.kelvinzhang.com/" target="_blank" rel="noreferrer">
-                  Built with Glisse (developer tool)&nbsp;↗
+                  Built with Glisse (developer tool) ↗
                 </a>
               </li>
             </ul>
