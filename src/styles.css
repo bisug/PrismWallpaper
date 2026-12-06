@@ -321,26 +321,29 @@ h2 {
   font-weight: 600;
   font-size: 0.9375rem;
 }
+/* Single-row strip: Glisse positions the thumb by index × tab width, so
+   wrapping tabs to a second row strands the highlight. Size tabs via the
+   library's own --lg-control-size var so button and thumb geometry agree. */
 .segmented-scroll {
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+}
+.segmented-scroll::-webkit-scrollbar {
+  display: none;
 }
 .segmented-scroll .lg-segmented {
-  max-width: 100%;
+  --lg-control-size: 44px;
+  width: max-content;
 }
 .segmented-scroll button {
-  min-height: 44px;
   white-space: nowrap;
 }
 @media (max-width: 640px) {
-  .segmented-scroll {
-    overflow-x: visible;
-  }
-  .segmented-scroll .lg-tab-labels {
-    flex-wrap: wrap;
-    max-width: 100%;
-    height: auto;
+  .segmented-scroll .lg-segmented {
+    --lg-tab-width: 64px;
   }
 }
 .hero header button {

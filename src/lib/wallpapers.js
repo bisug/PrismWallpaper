@@ -13,7 +13,7 @@ export const CATEGORIES = [
   { id: "nature", label: "Nature" },
   { id: "water", label: "Water" },
   { id: "city", label: "City" },
-  { id: "night", label: "Night sky and aurora" },
+  { id: "night", label: "Aurora" },
   { id: "desert", label: "Desert" },
 ];
 

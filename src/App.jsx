@@ -620,7 +620,7 @@ export default function App() {
                 <SegmentedControl
                   aria-labelledby="category-label"
                   items={CATEGORIES.map((c) => ({ value: c.id, label: c.label }))}
-                  value={category}
+                  value={searching ? "" : category}
                   onValueChange={pickCategory}
                 />
               </div>
