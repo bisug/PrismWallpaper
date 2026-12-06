@@ -267,7 +267,14 @@ export default function App() {
 
   const searching = query.trim().length >= 3;
   const dark = themeMode === "system" ? systemDark : themeMode === "dark";
-  const nextTheme = themeMode === "system" ? "dark" : themeMode === "dark" ? "light" : "system";
+  // Cycle so the first click always flips the visible theme: from Auto go
+  // to the opposite of the system theme, then the matching forced theme,
+  // then back to Auto (label text still changes on that last step).
+  const oppositeTheme = systemDark ? "light" : "dark";
+  const matchingTheme = systemDark ? "dark" : "light";
+  const nextTheme =
+    themeMode === "system" ? oppositeTheme : themeMode === oppositeTheme ? matchingTheme : "system";
+  const themeLabel = themeMode === "system" ? "Auto" : themeMode === "dark" ? "Dark" : "Light";
   const pool = source === "live" ? items : CURATED_DISPLAY;
   const heroPicks = HOT_PICKS.filter((w) => !heroFailed[w.id]);
   const hero = heroPicks.length ? heroPicks[heroIndex % heroPicks.length] : undefined;
@@ -607,10 +614,12 @@ export default function App() {
                   key="theme"
                   size="md"
                   icon={dark ? MoonIcon : SunIcon}
-                  aria-label={`Theme: ${themeMode}. Switch to ${nextTheme} mode`}
-                  title={`Theme: ${themeMode} — switch to ${nextTheme}`}
+                  aria-label={`Theme: ${themeLabel}. Switch to ${nextTheme} mode`}
+                  title={`Theme: ${themeLabel} — switch to ${nextTheme}`}
                   onClick={() => setThemeMode(nextTheme)}
-                />,
+                >
+                  {themeLabel}
+                </Button>,
               ]}
             />
           </header>

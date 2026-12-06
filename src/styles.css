@@ -933,33 +933,9 @@ h2 {
   }
 }
 
-/* Theme flips and link hovers: colour-only transitions (kept under
-   reduced motion deliberately). Targeted surfaces, never `*`, so
-   Glisse's own transform transitions are untouched. */
-.app {
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-.footer,
-.section h2,
-.control-title,
-.status,
-.muted,
-.footer-title,
-.footer-link,
-.footer-col a,
-.facts dt,
-.sheet-byline,
-.hint {
-  transition: color 0.3s ease;
-}
-.facts div,
-.footer-bottom,
-.img-error,
-.empty {
-  transition: border-color 0.3s ease;
-}
+/* No theme colour transitions: fading the whole page background + every
+   text colour repainted everything for 300ms and felt laggy. Theme flips
+   are instant; only small link hovers transition. */
 a {
   transition: color 0.2s ease;
 }
