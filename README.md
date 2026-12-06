@@ -104,6 +104,13 @@ and served CORS-enabled, state uses `onValueChange`, controls are never
 wrapped in `Glass`, theme follows the system by default and the header
 button (labelled Auto/Dark/Light) cycles modes, applied with `data-theme`.
 
+## License
+
+Code is licensed under the [MIT License](LICENSE). Photos are not covered by
+it: each photo keeps its own Wikimedia Commons licence (CC0, CC BY, or
+CC BY-SA), shown on the photo and explained in the footer&rsquo;s
+_Licence &amp; credits_ section.
+
 Toolchain pins are exact for `oxlint`/`oxfmt` because newer builds require
 CPU instructions (AVX) missing on the dev machine this was built on; other
 dependencies resolve from `bun.lock` with `--frozen-lockfile`.
