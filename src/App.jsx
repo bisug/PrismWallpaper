@@ -1,7 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import {
   Button,
-  Glass,
   SearchField,
   SegmentedControl,
   Sheet,
@@ -185,8 +184,6 @@ const WallpaperCard = memo(function WallpaperCard({
           className="card-img"
           crossOrigin="anonymous"
           src={safeThumb(w.file, 500)}
-          srcSet={`${safeThumb(w.file, 500)} 500w, ${safeThumb(w.file, 1280)} 1280w`}
-          sizes="(max-width: 640px) 100vw, 400px"
           alt={`${w.title} photograph`}
           width={w.width}
           height={w.height}
@@ -199,7 +196,7 @@ const WallpaperCard = memo(function WallpaperCard({
       )}
       {!imgError && (
         <div className="card-bar">
-          <Glass className="card-caption" style={{ borderRadius: 12, padding: "12px 16px" }}>
+          <div className="card-caption">
             <span>
               <strong>{w.title}</strong>
               <small>
@@ -207,7 +204,7 @@ const WallpaperCard = memo(function WallpaperCard({
                 {w.license}
               </small>
             </span>
-          </Glass>
+          </div>
           <div
             className="card-bar-actions"
             onMouseEnter={() => onPrefetchLarge(w)}
@@ -362,7 +359,7 @@ export default function App() {
 
   /* Preload the next slide during the current one's display time. */
   useEffect(() => {
-    if (heroPicks.length < 2) return;
+    if (heroPicks.length < 2 || navigator.connection?.saveData) return;
     const next = heroPicks[(heroIndex + 1) % heroPicks.length];
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -534,6 +531,7 @@ export default function App() {
             width={hero.width}
             height={hero.height}
             fetchPriority="high"
+            decoding="async"
             onError={() => setHeroFailed((p) => ({ ...p, [hero.id]: true }))}
           />
         )}

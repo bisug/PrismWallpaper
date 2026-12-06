@@ -51,7 +51,7 @@ async function pool(queryText, category, limit, signal) {
     gsrlimit: String(limit),
     prop: "imageinfo",
     iiprop: "url|size|extmetadata|mime",
-    iiurlwidth: "1280",
+    iiurlwidth: "500",
     origin: "*",
   });
   const data = await fetchPoolPage(params, signal);

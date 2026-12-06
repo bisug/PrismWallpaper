@@ -19,10 +19,18 @@ const vite = await createServer({
 try {
   const mod = await vite.ssrLoadModule("/src/entry-server.jsx");
   const html = mod.render();
-  const out = template.replace(
-    /<div id="root">\s*<\/div>/,
-    `<div id="root" data-ssr="true">${html}</div>`,
+  // Preload the first hero photo in <head>: it is the LCP element and the
+  // browser would otherwise discover it only after parsing body + CSS.
+  // (Matches HOT_PICKS[0]: first curated record of the first category.)
+  const curated = JSON.parse(
+    readFileSync(new URL("../src/lib/curated.json", import.meta.url), "utf8"),
   );
+  const hero = curated.find((w) => w.category === "nature") ?? curated[0];
+  const heroUrl = hero.file.replace(/&/g, "&amp;");
+  const preload = `<link rel="preload" as="image" fetchpriority="high" href="${heroUrl}">`;
+  const out = template
+    .replace(/<div id="root">\s*<\/div>/, `<div id="root" data-ssr="true">${html}</div>`)
+    .replace("</head>", `${preload}</head>`);
   writeFileSync(distPath, out);
   console.log(
     `prerendered ${(html.length / 1024).toFixed(1)}KB of server HTML into dist/index.html`,
