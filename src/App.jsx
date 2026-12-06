@@ -134,13 +134,14 @@ const WallpaperCard = memo(function WallpaperCard({
   imgError,
   retryNonce,
   busy,
+  fadeIndex = 0,
   onView,
   onDownload,
   onRetry,
   onImgError,
 }) {
   return (
-    <li className="m-card">
+    <li className="m-card" style={{ "--d": `${Math.min(fadeIndex, 10) * 35}ms` }}>
       {imgError ? (
         <div className="img-error">
           <p>
@@ -217,6 +218,8 @@ export default function App() {
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [heroFailed, setHeroFailed] = useState({});
+  const [prevHero, setPrevHero] = useState(null);
+  const prevHeroIdRef = useRef(null);
   const [announce, setAnnounce] = useState("");
   const [selected, setSelected] = useState(null);
   const [dlBusy, setDlBusy] = useState(false);
@@ -308,6 +311,20 @@ export default function App() {
       ctrl.abort();
     };
   }, [category, query, searching]);
+
+  /* Crossfade: keep the outgoing slide mounted briefly while the new
+     one fades in over it (see .hero-leaving in styles.css). */
+  useEffect(() => {
+    const prevId = prevHeroIdRef.current;
+    if (hero && prevId && prevId !== hero.id) {
+      const prev = HOT_PICKS.find((w) => w.id === prevId && !heroFailed[w.id]);
+      setPrevHero(prev ?? null);
+      prevHeroIdRef.current = hero.id;
+      const t = window.setTimeout(() => setPrevHero(null), 850);
+      return () => window.clearTimeout(t);
+    }
+    if (hero) prevHeroIdRef.current = hero.id;
+  }, [hero, heroFailed]);
 
   /* Preload the next slide during the current one's display time. */
   useEffect(() => {
@@ -448,6 +465,19 @@ export default function App() {
           if (!e.currentTarget.contains(e.relatedTarget)) setFocusPaused(false);
         }}
       >
+        {prevHero && hero && prevHero.id !== hero.id && (
+          <img
+            key={prevHero.id}
+            className="hero-img hero-leaving"
+            aria-hidden="true"
+            alt=""
+            width={prevHero.width}
+            height={prevHero.height}
+            src={safeThumb(prevHero.file, 1280)}
+            srcSet={`${safeThumb(prevHero.file, 500)} 500w, ${safeThumb(prevHero.file, 1280)} 1280w, ${safeThumb(prevHero.file, 1920)} 1920w`}
+            sizes="100vw"
+          />
+        )}
         {hero && (
           <img
             key={hero.id}
@@ -490,7 +520,6 @@ export default function App() {
               size="sm"
               icon={paused ? PlayIcon : PauseIcon}
               aria-label={paused ? "Play background slideshow" : "Pause background slideshow"}
-              aria-pressed={paused}
               onClick={() => setPaused((p) => !p)}
             >
               {paused ? "Play" : "Pause"}
@@ -659,10 +688,11 @@ export default function App() {
 
           {displayed.length > 0 ? (
             <ul className={`masonry${loading ? " is-loading" : ""}`} aria-busy={loading}>
-              {displayed.map((w) => (
+              {displayed.map((w, i) => (
                 <WallpaperCard
                   key={w.id}
                   w={w}
+                  fadeIndex={i}
                   imgError={!!imgErrors[w.id]}
                   retryNonce={retry[w.id] || 0}
                   busy={cardBusyId === w.id}

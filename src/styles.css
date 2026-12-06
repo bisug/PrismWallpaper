@@ -179,12 +179,20 @@ h2 {
   gap: 12px;
   align-items: center;
 }
-/* Background slideshow: one hero photo at a time, fading in on swap. */
+/* Background slideshow: outgoing slide fades out under the incoming one. */
 .hero-slide {
-  animation: heroFade 0.6s ease;
+  animation: heroFade 0.8s ease;
+}
+.hero-leaving {
+  animation: heroFadeOut 0.8s ease forwards;
 }
 @keyframes heroFade {
   from {
+    opacity: 0;
+  }
+}
+@keyframes heroFadeOut {
+  to {
     opacity: 0;
   }
 }
@@ -366,6 +374,9 @@ h2 {
      space, from one column on a phone to five on a triple display. */
   columns: 320px;
   column-gap: 20px;
+}
+.masonry {
+  transition: opacity 0.25s ease;
 }
 .masonry.is-loading {
   opacity: 0.55;
@@ -792,11 +803,72 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   /* Only the smooth scrolling is ours to switch off; Glisse settles its
-     own springs under reduced motion. */
+     own springs under reduced motion. Colour transitions stay enabled:
+     they are not spatial motion. */
   html {
     scroll-behavior: auto;
   }
   .hero-slide {
     animation: none;
   }
+  .hero-leaving {
+    display: none;
+  }
+}
+
+/* Entry fades for cards and photos, opted into only when motion is fine.
+   Opacity-only, compositor-friendly; final state is the static default. */
+@media (prefers-reduced-motion: no-preference) {
+  .m-card > img,
+  .sheet-img {
+    transition: opacity 0.5s ease;
+  }
+  @starting-style {
+    .m-card,
+    .m-card > img,
+    .sheet-img {
+      opacity: 0;
+    }
+  }
+  .m-card {
+    transition:
+      opacity 0.45s ease var(--d, 0s),
+      transform 0.25s ease;
+  }
+  @media (hover: hover) {
+    .m-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Theme flips and link hovers: colour-only transitions (kept under
+   reduced motion deliberately). Targeted surfaces, never `*`, so
+   Glisse's own transform transitions are untouched. */
+.app {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.footer,
+.section h2,
+.control-title,
+.status,
+.muted,
+.footer-title,
+.footer-link,
+.footer-col a,
+.facts dt,
+.sheet-byline,
+.hint {
+  transition: color 0.3s ease;
+}
+.facts div,
+.footer-bottom,
+.img-error,
+.empty {
+  transition: border-color 0.3s ease;
+}
+a {
+  transition: color 0.2s ease;
 }
