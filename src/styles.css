@@ -706,6 +706,47 @@ h2 {
   display: inline-block;
   padding-block: 10px;
 }
+.licence-info {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.2fr) repeat(3, 1fr);
+  gap: 12px 32px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.licence-info-title {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.licence-info-intro {
+  margin: 0;
+  line-height: 1.55;
+}
+.licence-info-item strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+.licence-info-item p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.licence-info-item a {
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .licence-info {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .licence-info {
+    grid-template-columns: 1fr;
+  }
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

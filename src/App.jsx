@@ -857,6 +857,40 @@ export default function App() {
             </ul>
           </div>
         </div>
+        <section className="licence-info" aria-labelledby="licence-info-title">
+          <h3 className="footer-title licence-info-title" id="licence-info-title">
+            Licence &amp; credits
+          </h3>
+          <p className="licence-info-intro">
+            Every photo comes from Wikimedia Commons under a free licence. What you must do depends
+            on that photo&rsquo;s licence, shown on each photo:
+          </p>
+          <div className="licence-info-item">
+            <strong>CC BY / CC BY-SA — credit required</strong>
+            <p>
+              Name the photographer, link the licence, and say if you changed the photo. For
+              share-alike (SA) photos, edits must use the same licence.
+            </p>
+          </div>
+          <div className="licence-info-item">
+            <strong>CC0 / Public domain — no credit required</strong>
+            <p>Free to use as-is. Naming the photographer is appreciated, not mandatory.</p>
+          </div>
+          <div className="licence-info-item">
+            <strong>How to credit</strong>
+            <p>
+              Open a photo and use <em>Copy credit</em> — it gives you the title, photographer,
+              licence, and source link ready to paste.{" "}
+              <a
+                href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Wikimedia Commons reuse guide&nbsp;↗
+              </a>
+            </p>
+          </div>
+        </section>
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} Prism. Photos belong to their authors under the licences
