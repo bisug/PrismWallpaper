@@ -628,6 +628,30 @@ h2 {
   margin: 0;
   max-width: 36ch;
 }
+.credit {
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+.credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 4px;
+  margin-left: 2px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.credit-link svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.credit-link:hover {
+  text-decoration: underline;
+}
 .footer-title {
   margin: 0 0 16px;
   color: var(--ink);

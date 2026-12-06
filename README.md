@@ -7,6 +7,8 @@ live from Wikimedia Commons. Only free licences (CC0, CC BY, CC BY-SA, public
 domain) enter the pool, and each photo shows its photographer and licence.
 Design notes are in `DESIGN.md`.
 
+Built by [Bisu Ghalan](https://github.com/bisug).
+
 ## Run
 
 ```sh
