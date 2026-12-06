@@ -337,7 +337,6 @@ h2 {
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
 }
 .segmented-scroll::-webkit-scrollbar {
   display: none;
@@ -349,9 +348,28 @@ h2 {
 .segmented-scroll button {
   white-space: nowrap;
 }
+/* Phone widths: compress equal segments so all six tabs fit without
+   scrolling (thumb geometry follows the same var, so it stays aligned).
+   58px fits ≥401px, 52px fits ≥341px, 47px fits 320px. */
 @media (max-width: 640px) {
   .segmented-scroll .lg-segmented {
-    --lg-tab-width: 64px;
+    --lg-tab-width: 58px;
+  }
+}
+@media (max-width: 400px) {
+  .segmented-scroll .lg-segmented {
+    --lg-tab-width: 52px;
+  }
+  .segmented-scroll .lg-tab {
+    font-size: 13px;
+  }
+}
+@media (max-width: 340px) {
+  .segmented-scroll .lg-segmented {
+    --lg-tab-width: 47px;
+  }
+  .segmented-scroll .lg-tab {
+    font-size: 12.5px;
   }
 }
 .hero header button {
